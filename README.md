@@ -1,3 +1,5 @@
+![SOC Analyst Portfolio — Eduardo Blázquez Hernández](assets/banner.png)
+
 # 🛡️ SOC Analyst Portfolio — Eduardo Blázquez Hernández
 
 > 🇬🇧 **English summary below** · Casos de triaje, laboratorios e informes de incidentes documentados mientras me formo como **Analista SOC N1**.
@@ -6,7 +8,7 @@
 
 📍 Castellón / Valencia · Presencial, híbrido o remoto
 🎯 **Busco:** prácticas o primer puesto como **Analista SOC N1**
-📫 [LinkedIn](https://www.linkedin.com/in/TU-URL) · eduardoblazquezhernandez@gmail.com
+📫 eduardoblazquezhernandez@gmail.com
 
 ---
 
@@ -14,10 +16,10 @@
 
 | # | Caso | Tipo | Herramientas | Veredicto | MITRE ATT&CK |
 |---|------|------|--------------|-----------|--------------|
-| 001 | [Phishing con suplantación de Microsoft](alert-triage/001-phishing-suplantacion-microsoft.md) | Phishing | Análisis de cabeceras, reputación de URL/dominio | _[completar]_ | T1566.002 |
-| 002 | [Posible compromiso de Exchange](alert-triage/002-compromiso-exchange.md) | Compromiso de correo | SIEM, logs de Exchange | _[completar]_ | T1078 · T1114 |
-| 003 | [Posible exfiltración de datos](alert-triage/003-exfiltracion-datos.md) | Exfiltración | SIEM, tráfico de red | _[completar]_ | T1048 |
-| 004 | [Escenario de phishing en SOC Simulator](alert-triage/004-soc-simulator-phishing.md) | Phishing | TryHackMe SOC Simulator | _[completar]_ | T1566 |
+| 001 | [Posible exfiltración de datos (tráfico a Zoom)](alert-triage/001-exfiltracion-datos.md) | Exfiltración | TryHackMe SOC Simulator | ❌ Falso positivo · cerrado | T1048 (evaluada y descartada) |
+| 002 | [Phishing con suplantación de Microsoft (adjunto .rar)](alert-triage/002-phishing-suplantacion-microsoft.md) | Phishing dirigido | TryHackMe SIEM Simulator, SPF/DKIM | ✅ Verdadero positivo · escalado a L2 | T1566.001 |
+| 003 | [Compromiso de Exchange: reverse shell y reconocimiento de dominio](alert-triage/003-compromiso-exchange.md) | Compromiso de servidor | TryHackMe SIEM Simulator, árbol de procesos | ✅ Verdadero positivo · escalado a L2/IR | T1190 · T1069.002 · T1018 |
+| 004 | [Escenario de phishing en SOC Simulator (4 alertas)](alert-triage/004-soc-simulator-phishing.md) | Phishing + firewall | TryHackMe SOC Simulator | ✅ Victory · 3/4 clasificaciones correctas | T1566.002 |
 
 > Los casos proceden de entornos de formación (TryHackMe y SOC Simulator) con datos simulados. El análisis, el razonamiento y las conclusiones son propios.
 
@@ -26,6 +28,7 @@
 | Laboratorio | Contenido |
 |-------------|-----------|
 | [Introducción a EDR](lab-writeups/introduccion-edr.md) | Arquitectura EDR, telemetría, detección y respuesta. Investigación de alertas (path SOC Level 1 de TryHackMe). |
+| [Codificación de datos y funciones hash](lab-writeups/lab-001-codificacion-y-hashes.md) | Identificación y decodificación de ASCII, binario, hex, URL, Quoted-Printable, entidades HTML, Base64, Base32 y Uuencode; MD5 y SHA-1. Aplicación al triaje (PowerShell `-enc`, logs de WAF, phishing). |
 | 🔜 Laboratorio propio de detección | Wazuh + Sysmon en Windows: simulación de ataques y creación de reglas de detección. |
 
 ## 📁 Estructura del repositorio
@@ -35,10 +38,15 @@ soc-analyst-portfolio/
 ├── alert-triage/       # Casos de triaje de alertas (SIEM, EDR, SOC Simulator)
 ├── incident-reports/   # Informes de incidente completos (en construcción)
 ├── lab-writeups/       # Write-ups de laboratorios
-└── templates/          # Plantilla común para documentar casos
+├── templates/          # Plantillas comunes para documentar
+└── assets/             # Imágenes del portfolio
 ```
 
-Todos los casos siguen la [plantilla de caso](templates/plantilla-caso.md): **resumen y veredicto → alerta → cronología → evidencias → IOCs → MITRE ATT&CK → razonamiento → recomendaciones**.
+Cada tipo de documento sigue su plantilla:
+
+- [Triaje de alertas](templates/alert-triage-template.md): resumen → detalles de la alerta → investigación → IOCs → MITRE ATT&CK → **razonamiento** → conclusión → recomendaciones → lecciones aprendidas
+- [Informe de incidente](templates/incident-report-template.md): resumen ejecutivo → cronología → IOCs → análisis técnico → impacto → acciones → recomendaciones
+- [Write-up de laboratorio](templates/lab-writeup-template.md): objetivo → entorno → metodología → hallazgos → conclusiones
 
 ## 🧰 Competencias
 
@@ -56,13 +64,14 @@ Todos los casos siguen la [plantilla de caso](templates/plantilla-caso.md): **re
 
 - 🎓 Grado en Ingeniería de la Ciberseguridad — UNIR (en curso)
 - 📘 TryHackMe — SOC Level 1 path (en curso)
+- ✅ Hackviser — Certified Cybersecurity Foundations (CORE), diciembre 2026 · [Verificar](https://hackviser.com/verify?id=HV-CORE-SJ8IMQ5L)
 - 🎯 **En preparación:** TryHackMe SAL1 → CompTIA Security+
 
 ---
 
 ## 🇬🇧 English summary
 
-Cybersecurity Engineering student (UNIR, Spain) with **1+ year of 24/7 alarm monitoring experience** (alert triage, false-positive filtering, escalation and incident handling until closure). This repository documents my SOC analyst training: alert triage cases (phishing, Exchange compromise, data exfiltration), lab write-ups and a standard case template mapped to MITRE ATT&CK.
+Cybersecurity Engineering student (UNIR, Spain) with **1+ year of 24/7 alarm monitoring experience** (alert triage, false-positive filtering, escalation and incident handling until closure). This repository documents my SOC analyst training: alert triage cases (data exfiltration, phishing, Exchange compromise), lab write-ups and standard templates mapped to MITRE ATT&CK.
 
 **Looking for:** SOC Analyst Tier 1 roles or internships · Valencia region, hybrid or remote · Spanish (native), English (B2), Italian (professional).
 
