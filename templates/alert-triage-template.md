@@ -24,6 +24,22 @@
 - Punto de investigación 2
 - Punto de investigación 3
 
+## Indicadores (IOCs)
+
+| Tipo | Valor | Reputación / Fuente |
+|---|---|---|
+| IP | [x.x.x[.]x] | [VirusTotal, AbuseIPDB…] |
+| Dominio | [ejemplo[.]com] | |
+| Hash | [sha256] | |
+
+> Escribe los IOCs desactivados (`[.]`, `hxxp`) para que no se conviertan en enlaces. Si el veredicto es falso positivo, indica que no hay IOCs maliciosos.
+
+## MITRE ATT&CK
+
+| Táctica | Técnica | ID | ¿Confirmada? |
+|---|---|---|---|
+| [ej. Initial Access] | [ej. Phishing: Spearphishing Link] | [T1566.002] | [Sí / Descartada] |
+
 ## Razonamiento
 
 [Por qué llegaste a la conclusión de true/false positive. Esta es la parte más importante — explica el "por qué", no solo el "qué"]
@@ -32,6 +48,11 @@
 
 **Veredicto final:** [True Positive / False Positive]
 **Acción:** [Escalado a L2 / Cerrado / Bloqueo de IP / etc.]
+
+## Recomendaciones
+
+- **Contención:** [bloquear dominio/IP, aislar host, resetear credenciales… o "no aplica"]
+- **Mejora de la detección:** [ajuste de la regla, exclusiones justificadas, nuevas fuentes de log]
 
 ## Lecciones aprendidas
 
