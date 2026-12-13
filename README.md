@@ -6,8 +6,8 @@
 
 **Estudiante de Ingeniería de la Ciberseguridad (UNIR)** con más de un año de experiencia en una **Central Receptora de Alarmas (CRA) 24/7**: triaje de alertas, descarte de falsos positivos, escalado según procedimiento y gestión de incidentes hasta su cierre.
 
-📍 Castellón / Valencia · Presencial, híbrido o remoto
-🎯 **Busco:** prácticas o primer puesto como **Analista SOC N1**
+📍 Castellón / Valencia · Presencial, híbrido o remoto<br>
+🎯 **Busco:** prácticas o primer puesto como **Analista SOC N1**<br>
 📫 eduardoblazquezhernandez@gmail.com
 
 ---
